@@ -1,0 +1,63 @@
+:root {
+    --bg-dark: #050b14;
+    --glass-bg: rgba(13, 20, 33, 0.7);
+    --neon-green: #00ff88;
+    --neon-red: #ff2a5f;
+    --text-white: #ffffff;
+    --text-gray: #7a8b9e;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Rajdhani', sans-serif; }
+
+body { background-color: var(--bg-dark); color: var(--text-white); overflow-x: hidden; background-image: radial-gradient(circle at top, #0a1526 0%, var(--bg-dark) 100%); min-height: 100vh; }
+
+.active-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+
+/* Typography */
+.neon-title { font-family: 'Orbitron', sans-serif; font-size: 32px; letter-spacing: 2px; text-align: center; margin-bottom: 5px; text-shadow: 0 0 15px rgba(0,255,136,0.3); }
+.neon-title.small { font-size: 20px; text-align: left; margin: 0; }
+.text-green { color: var(--neon-green); text-shadow: 0 0 10px rgba(0,255,136,0.5); }
+.text-red { color: var(--neon-red); text-shadow: 0 0 10px rgba(255,42,95,0.5); }
+.subtitle { color: var(--text-gray); font-size: 14px; text-align: center; margin-bottom: 30px; letter-spacing: 1px; }
+
+/* Glassmorphism Card */
+.glass-card { background: var(--glass-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(0, 255, 136, 0.1); border-radius: 16px; padding: 35px 25px; width: 100%; max-width: 400px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(0,255,136,0.05); }
+
+/* Inputs */
+input, select { width: 100%; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255,255,255,0.1); color: var(--text-white); padding: 15px; font-size: 16px; font-weight: 700; border-radius: 8px; margin-bottom: 20px; outline: none; transition: 0.3s; }
+input:focus, select:focus { border-color: var(--neon-green); box-shadow: 0 0 10px rgba(0,255,136,0.2); }
+
+/* Cyber Button */
+.cyber-btn { width: 100%; background: linear-gradient(90deg, #00b359, var(--neon-green)); color: #000; border: none; padding: 16px; font-size: 18px; font-family: 'Orbitron', sans-serif; font-weight: 800; border-radius: 8px; cursor: pointer; text-transform: uppercase; transition: 0.2s; box-shadow: 0 0 15px rgba(0,255,136,0.4); }
+.cyber-btn:active { transform: scale(0.95); }
+.cyber-btn:disabled { background: #333; box-shadow: none; color: #666; }
+
+/* Radar Loading Animation (Login) */
+#waiting-msg { text-align: center; margin-top: 20px; }
+.radar-spinner { width: 40px; height: 40px; border: 3px solid rgba(0,255,136,0.1); border-top-color: var(--neon-green); border-radius: 50%; margin: 0 auto 15px; animation: spin 1s linear infinite; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* Trading Screen Structure */
+.top-nav { display: flex; justify-content: space-between; align-items: center; padding: 20px; background: rgba(0,0,0,0.5); border-bottom: 1px solid rgba(0,255,136,0.1); }
+.status-dot { width: 12px; height: 12px; background: var(--neon-green); border-radius: 50%; box-shadow: 0 0 10px var(--neon-green); animation: pulse 2s infinite; }
+.terminal-body { padding: 20px; display: flex; flex-direction: column; align-items: center; }
+.panel-heading { font-family: 'Orbitron', sans-serif; font-size: 14px; color: var(--text-gray); margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px; }
+.input-group label { display: block; font-size: 12px; color: var(--text-gray); margin-bottom: 5px; text-transform: uppercase; }
+
+/* 🚀 NEXT LEVEL RADAR SCANNER ANIMATION */
+#scanner-box { margin-top: 30px; text-align: center; }
+.cyber-radar { width: 100px; height: 100px; border-radius: 50%; border: 1px dashed var(--neon-green); margin: 0 auto 15px; position: relative; overflow: hidden; box-shadow: 0 0 20px rgba(0,255,136,0.2); }
+.cyber-radar::before { content: ''; position: absolute; top: 50%; left: 50%; width: 10px; height: 10px; background: var(--neon-green); border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 10px var(--neon-green); }
+.radar-beam { position: absolute; top: 50%; left: 50%; width: 50px; height: 50px; background: conic-gradient(from 0deg, rgba(0,255,136,0.8), transparent 70%); transform-origin: top left; animation: scan 2s linear infinite; }
+@keyframes scan { 100% { transform: rotate(360deg); } }
+.scan-text { font-family: 'Orbitron', sans-serif; font-size: 12px; animation: blink 1s infinite; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+/* Result Box */
+.result-card { background: rgba(0,0,0,0.6); border: 2px solid var(--neon-green); border-radius: 12px; padding: 25px; margin-top: 25px; text-align: center; width: 100%; max-width: 400px; box-shadow: 0 0 30px rgba(0,255,136,0.1); animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.result-label { font-size: 12px; color: var(--text-gray); letter-spacing: 2px; margin-bottom: 10px; }
+.signal-text { font-family: 'Orbitron', sans-serif; font-size: 45px; font-weight: 900; margin-bottom: 10px; }
+.signal-up { color: var(--neon-green); text-shadow: 0 0 20px rgba(0,255,136,0.5); }
+.signal-down { color: var(--neon-red); text-shadow: 0 0 20px rgba(255,42,95,0.5); }
+.accuracy-text { font-size: 14px; font-weight: 700; }
+@keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }

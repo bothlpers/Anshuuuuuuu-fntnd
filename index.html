@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Binary Trading Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+    <!-- 🔒 1. SECURE LOGIN SCREEN -->
+    <div id="auth-screen" class="active-screen">
+        <div class="glass-card">
+            <h1 class="neon-title">BINARY <span class="text-green">PRO</span></h1>
+            <p class="subtitle">ENCRYPTED TRADING VAULT</p>
+            
+            <!-- Step 1: Email & Pass -->
+            <div id="login-form">
+                <input type="email" id="email" placeholder="Registered Email" required>
+                <input type="password" id="password" placeholder="System Password" required>
+                <button class="cyber-btn" id="btnLogin">INITIALIZE CONNECTION</button>
+            </div>
+
+            <!-- Step 2: 6 Digit Code -->
+            <div id="code-form" style="display: none;">
+                <p class="subtitle text-green">Server Accepted. Enter 2FA Key.</p>
+                <input type="number" id="auth-code" placeholder="Enter 6-Digit Code" maxlength="6" required>
+                <button class="cyber-btn" id="btnSubmitCode">VERIFY HASH</button>
+            </div>
+            
+            <!-- Waiting Spinner -->
+            <div id="waiting-msg" style="display: none;">
+                <div class="radar-spinner"></div>
+                <p class="wait-text neon-text">Awaiting Server Override...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📈 2. MAIN TRADING TERMINAL -->
+    <div id="trading-screen" style="display: none;">
+        <header class="top-nav">
+            <h2 class="neon-title small">BINARY <span class="text-green">PRO</span></h2>
+            <div class="status-dot"></div>
+        </header>
+
+        <div class="terminal-body">
+            <div class="glass-card">
+                <h3 class="panel-heading">AI SIGNAL PREDICTOR</h3>
+                
+                <div class="input-group">
+                    <label>Market Asset</label>
+                    <select id="assetPair">
+                        <option value="" disabled selected>-- Select Asset --</option>
+                        <option value="EUR/USD">EUR/USD (OTC)</option>
+                        <option value="GBP/JPY">GBP/JPY (OTC)</option>
+                        <option value="USD/BRL">USD/BRL (OTC)</option>
+                        <option value="AUD/CAD">AUD/CAD (OTC)</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label>Expiry Timeframe</label>
+                    <select id="timeframe">
+                        <option value="1">1 Minute Expiry</option>
+                        <option value="2">2 Minute Expiry</option>
+                        <option value="5">5 Minute Expiry</option>
+                    </select>
+                </div>
+                
+                <button class="cyber-btn attack-btn" id="btnGen">INJECT ALGORITHM ⚡</button>
+            </div>
+
+            <!-- SCANNER ANIMATION -->
+            <div id="scanner-box" style="display: none;">
+                <div class="cyber-radar">
+                    <div class="radar-beam"></div>
+                </div>
+                <p class="scan-text text-green">Analyzing Candlestick Volume...</p>
+            </div>
+
+            <!-- RESULT BOX -->
+            <div class="result-card" id="resultBox" style="display: none;">
+                <p class="result-label">PREDICTED DIRECTION</p>
+                <h1 id="signalOutput" class="signal-text">--</h1>
+                <p class="accuracy-text">AI Confidence: <span id="accuracyVal" class="text-green">0%</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

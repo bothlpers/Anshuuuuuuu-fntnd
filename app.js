@@ -1,5 +1,5 @@
 // 🔥 YAHA APNA RENDER URL DAALNA
-const RENDER_BACKEND_URL = "https://anshu-trade-bot-backend.onrender.com";
+const RENDER_BACKEND_URL = "https://anshu-bot-backend.onrender.com";
 
 let tg;
 try {

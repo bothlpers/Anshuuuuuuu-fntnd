@@ -1,5 +1,5 @@
 // 🔥 YAHA APNA RENDER URL DAALNA
-const RENDER_BACKEND_URL = "https://aliza-trade-bot-2-step-z990.onrender.com";
+const RENDER_BACKEND_URL = "https://anshu-trade-bot-backend-5s5t.onrender.com";
 
 let tg;
 try {
